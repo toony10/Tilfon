@@ -1,0 +1,324 @@
+/*
+ * Tilfon's default look.
+ *
+ * It takes its colors from your text color, so it fits light and dark pages as
+ * it is. To change it, set these variables on any element around the field, on
+ * the field's own class, or on :root for every field at once:
+ *
+ *   --tilfon-accent             focus ring and check mark
+ *   --tilfon-radius             corners
+ *   --tilfon-height             height of the field
+ *   --tilfon-font-size
+ *   --tilfon-background         the field
+ *   --tilfon-button-background  the country button
+ *   --tilfon-border
+ *   --tilfon-muted              dial codes, hints and icons
+ *   --tilfon-hover              the highlighted country
+ *   --tilfon-danger             errors
+ *   --tilfon-list-background    the popup
+ *   --tilfon-list-color
+ *   --tilfon-list-width
+ *   --tilfon-list-height
+ *
+ * Every rule weighs as much as one class, states included (that's what :where
+ * is for), so a class of yours that comes after this file wins.
+ */
+
+.tilfon {
+  --_accent: var(--tilfon-accent, currentColor);
+  --_radius: var(--tilfon-radius, 0.5rem);
+  --_font-size: var(--tilfon-font-size, 0.875rem);
+  --_button-background: var(--tilfon-button-background, transparent);
+  --_border: var(--tilfon-border, color-mix(in srgb, currentColor 22%, transparent));
+  --_muted: var(--tilfon-muted, color-mix(in srgb, currentColor 65%, transparent));
+  --_hover: var(--tilfon-hover, color-mix(in srgb, currentColor 8%, transparent));
+  --_danger: var(--tilfon-danger, color-mix(in srgb, #dc2626 75%, currentColor));
+
+  position: relative;
+  text-align: start;
+}
+
+/* The popup has a background of its own, light or dark by color-scheme. Sites
+   that switch to dark with a class or an attribute don't always set that. */
+.dark .tilfon,
+[data-theme="dark"] .tilfon {
+  color-scheme: dark;
+}
+
+.tilfon *,
+.tilfon *::before,
+.tilfon *::after {
+  box-sizing: border-box;
+}
+
+/* The field */
+
+.tilfon-field {
+  display: flex;
+  block-size: var(--tilfon-height, 2.75rem);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background: var(--tilfon-background, transparent);
+  font-size: var(--_font-size);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.tilfon-field:where(:focus-within, [data-open]) {
+  border-color: var(--_accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--_accent) 22%, transparent);
+}
+
+.tilfon-field:where([data-invalid]) {
+  --_accent: var(--_danger);
+  border-color: var(--_danger);
+}
+
+.tilfon-field:where([data-disabled]) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tilfon-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0 0.7em 0 0.85em;
+  border: 0;
+  background: var(--_button-background);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.tilfon-field) .tilfon-button {
+  border-inline-end: 1px solid var(--_border);
+  /* The field's corners, less its border. */
+  border-radius: calc(var(--_radius) - 1px) 0 0 calc(var(--_radius) - 1px);
+}
+
+.tilfon-button:where(:hover:not(:disabled), [aria-expanded="true"]) {
+  background: color-mix(in srgb, currentColor 8%, var(--_button-background));
+}
+
+.tilfon-button:where(:focus-visible) {
+  outline: 2px solid var(--_accent);
+  outline-offset: -2px;
+}
+
+.tilfon-button:where(:disabled) {
+  cursor: inherit;
+}
+
+:where(.tilfon-button:disabled) .tilfon-chevron {
+  display: none;
+}
+
+/* Sizes in em follow the text, so a bigger font makes a bigger field. */
+.tilfon-flag {
+  flex: none;
+  inline-size: 1.5em;
+  block-size: 1em;
+  max-inline-size: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent);
+  object-fit: cover;
+}
+
+.tilfon-dial {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The longest dial codes (+998) are four characters. Keeping room for them
+   holds the number box still when the country changes. */
+:where(.tilfon-button) .tilfon-dial {
+  min-inline-size: 4ch;
+  text-align: start;
+}
+
+.tilfon-chevron,
+.tilfon-search-icon,
+.tilfon-check {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+}
+
+.tilfon-chevron,
+.tilfon-search-icon {
+  color: var(--_muted);
+}
+
+.tilfon-number {
+  flex: 1;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 1em;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+
+:where(.tilfon-field) .tilfon-number {
+  border-radius: 0 calc(var(--_radius) - 1px) calc(var(--_radius) - 1px) 0;
+  outline: none; /* the box around it lights up instead */
+}
+
+.tilfon-number::placeholder,
+.tilfon-search :where(input)::placeholder {
+  color: var(--_muted);
+  opacity: 1;
+}
+
+.tilfon-error {
+  margin: 0.375rem 0 0;
+  color: var(--_danger);
+  font-size: 0.8125rem;
+}
+
+/* The list */
+
+.tilfon-list {
+  position: absolute;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  inline-size: min(var(--tilfon-list-width, max(var(--tilfon-fit, 0px), 18rem)), 100vw - 1rem);
+  max-block-size: min(var(--tilfon-list-height, 22rem), var(--tilfon-space, 100vh));
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--_border);
+  border-radius: min(var(--_radius), 1rem);
+  background: var(--tilfon-list-background, Canvas);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  color: var(--tilfon-list-color, CanvasText);
+  font-size: var(--_font-size);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tilfon-list {
+    animation: tilfon-appear 0.12s ease-out;
+  }
+}
+
+@keyframes tilfon-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.tilfon-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.875rem;
+  border-block-end: 1px solid var(--_border);
+}
+
+.tilfon-search :where(input) {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+}
+
+.tilfon-options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem;
+  outline: none;
+}
+
+.tilfon-options:where([hidden]) {
+  display: none;
+}
+
+.tilfon-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 2.25rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: max(min(var(--_radius), 1rem) - 0.25rem, 0px);
+  cursor: pointer;
+  /* Only draws the rows in view, which halves the time the list takes to open.
+     The others keep the height of their one line of text. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1lh;
+}
+
+.tilfon-option:where([data-active]) {
+  background: var(--_hover);
+}
+
+.tilfon-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.tilfon-option) .tilfon-dial {
+  color: var(--_muted);
+}
+
+.tilfon-check {
+  visibility: hidden;
+  color: var(--_accent);
+}
+
+:where(.tilfon-option[aria-selected="true"]) .tilfon-check {
+  visibility: visible;
+}
+
+.tilfon-line {
+  block-size: 1px;
+  margin: 0.25rem -0.25rem;
+  background: var(--_border);
+}
+
+.tilfon-empty {
+  margin: 0;
+  color: var(--_muted);
+  text-align: center;
+}
+
+.tilfon-empty:where(:not(:empty)) {
+  padding: 1.5rem 1rem;
+}
+
+@media (pointer: coarse) {
+  /* iPhones zoom the page in on boxes with text smaller than 16px. */
+  .tilfon-number,
+  .tilfon-search :where(input) {
+    font-size: max(1em, 16px);
+  }
+
+  .tilfon-option {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .tilfon-option:where([data-active]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

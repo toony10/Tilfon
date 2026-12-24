@@ -1,0 +1,21 @@
+@import "tailwindcss";
+/* In a layer of its own, below Tailwind's utilities: that's what lets utility
+   classes restyle the field. */
+@import "tilfon/styles.css" layer(components);
+
+@theme {
+  --color-directory: #ffd21e;
+  --color-ink: #17150e;
+  --color-phone: #11624a;
+}
+
+@theme inline {
+  --font-sans: var(--font-rubik), system-ui, sans-serif;
+}
+
+.green-phone {
+  --tilfon-accent: var(--color-phone);
+  --tilfon-radius: 999px;
+  --tilfon-height: 3.25rem;
+  --tilfon-button-background: #11624a1a;
+}

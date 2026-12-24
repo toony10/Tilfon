@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+next-env.d.ts
+# `next dev` writes this one
+demo/AGENTS.md
+*.tsbuildinfo
+.claude
+*.tgz
+.DS_Store
+.env*
+.vitest
