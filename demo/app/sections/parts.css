@@ -1,0 +1,203 @@
+/* The field as a product drawing: every part on a level of its own. */
+
+@property --apart {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.parts .choices {
+  margin-block-end: 0.75rem;
+  margin-inline-start: -0.4rem;
+}
+
+.parts .choices label:has(:checked) {
+  background: var(--color-ink);
+  color: white;
+}
+
+.parts-lines button {
+  display: block;
+  inline-size: 100%;
+  padding-inline: 0.6rem;
+  border-radius: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 2.1rem;
+  text-align: start;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.parts-lines button[aria-pressed="true"] {
+  background: var(--color-phone);
+}
+
+.parts-lines button[aria-pressed="true"] span {
+  color: var(--color-ink);
+}
+
+.parts-model {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  overflow-x: clip;
+}
+
+/* Flat while the parts are together. It leans back as they come apart. */
+.parts-drawing {
+  --size: 0.62;
+  position: relative;
+  inline-size: 420px;
+  block-size: 316px;
+  /* As much room as it takes on the page, which isn't what its box says. */
+  --spare: calc((var(--size) - 1) / 2);
+  margin-block: calc(316px * var(--spare) + (28px + var(--apart) * 96px) * var(--size)) calc(316px * var(--spare) + (56px + var(--apart) * 40px) * var(--size));
+  margin-inline: calc(420px * var(--spare));
+  transform: scale(var(--size)) translateX(calc(var(--apart) * -23px)) rotateX(calc(var(--apart) * 52deg)) rotateZ(calc(var(--apart) * -36deg));
+  transform-style: preserve-3d;
+  transition: --apart 1.1s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.parts-drawing > div {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--color-ink);
+  background: white;
+  box-shadow: 0 0 calc(var(--apart) * 28px) rgb(22 22 26 / 0.16);
+  color: var(--color-ink);
+  font-size: 18px;
+  white-space: nowrap;
+  transform: translate3d(0, calc(var(--apart) * var(--away, 0px)), calc(var(--apart) * var(--level, 1) * 74px));
+}
+
+.parts-drawing > [data-part="PhoneRoot"] {
+  border-color: transparent;
+  border-radius: 36px;
+  background: #e3e5e9;
+  box-shadow: none;
+  padding-block-end: calc(var(--apart) * 86px);
+  box-sizing: content-box;
+}
+
+.parts-drawing > [data-part="PhoneField"] {
+  border-radius: 14px;
+}
+
+.parts-drawing > [data-part="CountryButton"] {
+  padding-inline: 68px 18px;
+  border-radius: 14px;
+}
+
+.parts-drawing > [data-part="CountryFlag"] {
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(#ffffffcc, #ffffffcc) center / 56% 14% no-repeat #0b6b3f;
+}
+
+.parts-drawing > [data-part="NumberField"] {
+  padding-inline: 22px;
+  border-radius: 14px;
+}
+
+.parts-drawing > [data-part="PhoneError"] {
+  padding-inline: 10px;
+  border-color: transparent;
+  border-radius: 8px;
+  background: rgb(255 255 255 / calc(var(--apart) * 0.9));
+  color: #b32a20;
+  font-size: 16px;
+}
+
+.parts-drawing > [data-part="CountryList"] {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-evenly;
+  overflow: clip;
+  padding: 10px 20px;
+  border-radius: 14px;
+}
+
+.parts-drawing > [data-picked] {
+  background: var(--color-phone);
+}
+
+.parts-drawing > [data-part="CountryFlag"][data-picked] {
+  outline: 6px solid var(--color-phone);
+  background: linear-gradient(#ffffffcc, #ffffffcc) center / 56% 14% no-repeat #0b6b3f;
+}
+
+.parts-drawing > [data-out] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .parts-drawing > div {
+    transition:
+      left 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      top 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      width 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      height 0.5s cubic-bezier(0.3, 0, 0.1, 1),
+      opacity 0.3s,
+      background-color 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parts-drawing {
+    transition: none;
+  }
+}
+
+.parts-about {
+  min-block-size: 5rem;
+  max-inline-size: 44ch;
+}
+
+.parts-about b {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 560;
+}
+
+.parts-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-inline-size: 100%;
+  margin-block-start: 0.75rem;
+}
+
+.parts-slider input {
+  flex: 0 1 11rem;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  accent-color: var(--color-ink);
+  cursor: pointer;
+}
+
+/* The whole drawing, on small phones too. */
+@container page (max-width: 23.5rem) {
+  .parts-drawing {
+    --size: 0.5;
+  }
+}
+
+@container page (min-width: 60rem) {
+  .parts {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .parts-drawing {
+    --size: 0.98;
+  }
+}

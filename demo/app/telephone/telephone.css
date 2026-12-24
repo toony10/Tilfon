@@ -1,0 +1,252 @@
+/* The telephone. Everything is in em, so its font size sets how big it is. */
+
+.telephone {
+  position: relative;
+  inline-size: 27.5em;
+  padding-block-start: 5.9em;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.telephone-handset {
+  position: absolute;
+  inset: 0 0 auto;
+  inline-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.telephone-body {
+  position: relative;
+  padding: 1.35em 1.35em 1.1em;
+  border-radius: 3.1em;
+  background: linear-gradient(172deg, #ffe163, #ffd21e 34%, #f8c300);
+  box-shadow:
+    inset 0 0.14em 0.05em rgb(255 255 255 / 0.7),
+    inset 0 -0.55em 0.7em -0.25em rgb(164 108 0 / 0.42),
+    0 0.7em 0.9em -0.3em rgb(146 96 0 / 0.35),
+    0 3.2em 3.6em -1.1em rgb(146 96 0 / 0.55);
+}
+
+/* The screen is the field itself, on black glass, laid out like a caller's
+   number: the country on top and the digits as big as they go. */
+
+.telephone-screen {
+  --tilfon-accent: var(--color-phone);
+  --tilfon-radius: 1.2rem;
+  --tilfon-list-background: white;
+  --tilfon-list-color: var(--color-ink);
+  padding: 0.5em;
+  border-radius: 1.95em;
+  background: var(--color-ink);
+  box-shadow:
+    inset 0 0.2em 0.5em black,
+    0 0.09em 0.05em rgb(255 255 255 / 0.75);
+  color: white;
+}
+
+.telephone-country {
+  inline-size: 100%;
+  block-size: 2.6em;
+  padding-inline: 0.95em;
+  border-radius: 1.45em;
+  font-size: 1.05em;
+  font-weight: 500;
+}
+
+.telephone-country-name {
+  flex: 1;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.telephone-country svg {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  opacity: 0.7;
+}
+
+.telephone-number {
+  display: block;
+  block-size: 1.62em;
+  padding-inline: 0.34em;
+  border-radius: 0.3em;
+  font-size: 2.85em;
+  font-weight: 480;
+  outline: none;
+}
+
+.telephone-number::placeholder {
+  color: rgb(255 255 255 / 0.36);
+}
+
+.telephone-readout {
+  display: grid;
+  align-items: center;
+  min-block-size: 2.7em;
+  padding-inline: 1em;
+}
+
+.telephone-readout > * {
+  grid-area: 1 / 1;
+}
+
+.telephone-readout output {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.telephone-readout code {
+  color: var(--color-phone);
+  font-family: var(--font-mono);
+  font-size: 1.25em;
+}
+
+/* It takes the place of the empty value, so nothing below moves. */
+.telephone-error {
+  align-self: stretch;
+  align-content: center;
+  margin: 0;
+  background: var(--color-ink);
+  font-size: 0.95em;
+}
+
+/* Every key rocks: to the left for the English digit, to the right for the
+   Arabic one. */
+
+.telephone-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.95em 0.8em;
+  margin-block-start: 1.2em;
+}
+
+.telephone-key {
+  --edge: 0.36em;
+  display: flex;
+  block-size: 4.15em;
+  border-radius: 1.3em;
+  background: linear-gradient(#fff, #f1f0ec);
+  box-shadow:
+    inset 0 0.08em 0 white,
+    0 var(--edge) 0 #cfccc2,
+    0 calc(var(--edge) + 0.35em) 0.6em rgb(128 82 0 / 0.42);
+  transform: perspective(22em);
+  transition:
+    transform 0.16s cubic-bezier(0.3, 1.6, 0.6, 1),
+    box-shadow 0.16s;
+}
+
+.telephone-key[data-digit="+"] {
+  order: 1;
+}
+
+.telephone-key[data-digit="0"] {
+  order: 2;
+}
+
+.telephone-key[data-digit="back"] {
+  order: 3;
+}
+
+.telephone-key[data-pressed] {
+  --edge: 0.14em;
+  transition-duration: 0.04s;
+}
+
+.telephone-key[data-pressed="left"] {
+  transform: perspective(22em) translateY(0.16em) rotateY(-11deg);
+}
+
+.telephone-key[data-pressed="right"] {
+  transform: perspective(22em) translateY(0.16em) rotateY(11deg);
+}
+
+.telephone-key[data-pressed="all"] {
+  transform: perspective(22em) translateY(0.24em);
+}
+
+.telephone-key button {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.telephone-key button:first-child:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.telephone-key button:last-child:not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.telephone-key button {
+  font-size: 1.85em;
+  font-weight: 540;
+}
+
+.telephone-key svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+@media (hover: hover) {
+  .telephone-key button:hover {
+    background: rgb(255 210 30 / 0.34);
+  }
+}
+
+.telephone-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25em 0.5em 0.1em;
+  font-weight: 500;
+}
+
+.telephone-foot button {
+  position: relative;
+  cursor: pointer;
+  text-underline-offset: 0.25em;
+}
+
+.telephone-foot button:hover {
+  text-decoration: underline;
+}
+
+/* More room for a finger than the text itself. */
+.telephone-foot button::after {
+  content: "";
+  position: absolute;
+  inset: -1em -0.8em -0.8em;
+}
+
+/* On a phone, the small text and the country button don't shrink with the rest. */
+@container (max-width: 30rem) {
+  .telephone-country {
+    block-size: 3.3em;
+  }
+
+  .telephone-readout,
+  .telephone-foot {
+    font-size: 1.14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telephone-key {
+    transition: none;
+  }
+}

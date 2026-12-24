@@ -1,0 +1,217 @@
+/* An operator's switchboard: a jack for each country, with a cord from every
+   one in use down to the field. The cords run in the space between columns. */
+
+.switchboard {
+  --tilfon-height: 3.25rem;
+  --tilfon-font-size: 1rem;
+  --tilfon-radius: 0.85rem;
+  --tilfon-accent: var(--color-blue);
+  background: var(--color-ink);
+  color: white;
+}
+
+.switchboard-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.switchboard-sets button {
+  min-block-size: 2.75rem;
+  padding-inline: 1.1rem;
+  border-radius: 0.9rem;
+  background: #303036;
+  cursor: pointer;
+}
+
+.switchboard-sets button:hover {
+  background: #45454d;
+}
+
+.jacks {
+  --rows: 6;
+  --cell: 6.25rem;
+  --lane: 0.3rem;
+  --cord: 0.25rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-block-start: 2.5rem;
+  padding-inline-end: 1.1rem; /* so that the last cords land inside the card's corner */
+}
+
+.jack {
+  --row: var(--row-of-4);
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.55rem;
+  block-size: var(--cell);
+  cursor: pointer;
+}
+
+.jack-name {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.jack-name .tilfon-flag {
+  inline-size: 1.2rem;
+  block-size: 0.8rem;
+}
+
+/* Brass around a dark hole, or the end of a plug. */
+.jack-hole {
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border: 0.32rem solid #c8a24a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, black 55%, #2c2c33);
+  box-shadow:
+    inset 0 0.15rem 0.35rem black,
+    0 0 0 0.2rem #303036;
+}
+
+.jack:hover .jack-hole {
+  border-color: #ecc866;
+}
+
+.jack:focus-visible {
+  outline: none;
+}
+
+.jack:focus-visible .jack-hole {
+  outline: 3px solid white;
+  outline-offset: 0.35rem;
+}
+
+.jack[aria-pressed="true"] .jack-hole {
+  background:
+    radial-gradient(circle at 36% 30%, rgb(255 255 255 / 0.55), transparent 42%),
+    color-mix(in srgb, var(--wire) 86%, white);
+  box-shadow:
+    0 0 0 0.2rem #303036,
+    0 0.35rem 0.6rem 0.1rem black;
+}
+
+.jack-cord {
+  --from: 3.25rem; /* the middle of the hole, from the top of the cell */
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(var(--from) - var(--cord) / 2);
+  inset-inline: 2.45rem calc(var(--row) * var(--lane) + 0.25rem);
+  block-size: calc((var(--rows) - var(--row)) * var(--cell) - var(--from) + 1.5rem);
+  border: var(--cord) solid color-mix(in srgb, var(--wire) 86%, white);
+  border-block-end: 0;
+  border-inline-start: 0;
+  border-start-end-radius: 0.9rem;
+  pointer-events: none;
+}
+
+.switchboard-field {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1rem 2.5rem;
+  margin-block-start: 1rem;
+  padding: 1.5rem clamp(0.9rem, 4.4cqi, 1.5rem);
+  border-radius: 1.75rem;
+  background: white;
+  color: var(--color-ink);
+}
+
+.switchboard-field label {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-weight: 540;
+}
+
+.switchboard-code {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  padding-inline-end: 0.35rem;
+  border-radius: 1rem;
+  background: var(--color-panel);
+}
+
+.switchboard-code pre {
+  flex: 1;
+  white-space: pre-wrap;
+  padding: 0.9rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.section.countries-notes {
+  padding-block-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jack-cord {
+    animation: cord-falls 0.35s cubic-bezier(0.4, 0, 0.6, 1);
+  }
+}
+
+@keyframes cord-falls {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+}
+
+@container page (min-width: 46rem) {
+  .switchboard-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .switchboard-head .section-words {
+    margin: 0;
+  }
+
+  .jacks {
+    --rows: 3;
+    --cell: 7rem;
+    --lane: 0.62rem;
+    --cord: 0.4rem;
+    grid-template-columns: repeat(8, 1fr);
+    margin-block-start: 3.25rem;
+    padding-inline-end: 1.5rem;
+  }
+
+  .jack {
+    --row: var(--row-of-8);
+  }
+
+  .jack-name .tilfon-flag {
+    inline-size: 1.35rem;
+    block-size: 0.9rem;
+  }
+
+  .switchboard {
+    --tilfon-font-size: 1.125rem;
+  }
+
+  .switchboard-field {
+    grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr);
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .switchboard-field > :first-child {
+    grid-row: span 2;
+  }
+
+  .switchboard-field p {
+    align-self: end;
+  }
+
+  .switchboard-code {
+    align-self: start;
+  }
+}

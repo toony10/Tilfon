@@ -276,7 +276,7 @@ npm test
 npm run demo
 ```
 
-The demo opens at http://localhost:3210, in English and Arabic.
+The demo opens at http://localhost:3210.
 
 ## License
 

@@ -1,0 +1,89 @@
+/* Lines of code with their results beside them, like in an editor. */
+
+.console {
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+
+.console code,
+.console input,
+.console output {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.console-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  padding-block: 0.5rem;
+}
+
+.console input {
+  min-inline-size: 0;
+  block-size: 2.75rem;
+  padding-inline: 0.9rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0.75rem;
+  background: white;
+  font-size: 1.125rem;
+  unicode-bidi: bidi-override;
+}
+
+.console output {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border-radius: 0.5em;
+  background: var(--color-phone);
+}
+
+.console output[data-nothing] {
+  background: #dcdee3;
+}
+
+.console-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+.console-samples span {
+  margin-inline-end: 0.25rem;
+}
+
+.console-samples button {
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.9rem;
+  background: white;
+  cursor: pointer;
+}
+
+.console-samples button:hover,
+.console-samples button[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: white;
+}
+
+@container page (min-width: 46rem) {
+  .console {
+    padding: 2rem 2.25rem;
+  }
+
+  .console-line {
+    grid-template-columns: 25rem minmax(0, 1fr);
+    align-items: center;
+    padding-block: 0.3rem;
+  }
+
+  .console input {
+    inline-size: min(100%, 20rem);
+  }
+
+  .console code,
+  .console output {
+    font-size: 1.0625rem;
+  }
+}

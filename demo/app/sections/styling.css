@@ -1,0 +1,181 @@
+/* One live field, six looks to put on it, and the code for each. */
+
+.looks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.looks-stage {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 2.5rem;
+  padding: 3rem clamp(1rem, 4.4cqi, 1.5rem) 1.5rem;
+  border-radius: 1.75rem;
+  color: var(--color-ink);
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+
+.looks-field {
+  --tilfon-font-size: 1.0625rem;
+  align-self: center;
+  justify-self: center;
+  inline-size: min(100%, 25rem);
+}
+
+.looks-field > label {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-weight: 540;
+}
+
+.looks-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+}
+
+.looks-settings > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.looks-settings input[type="range"] {
+  inline-size: 8rem;
+  block-size: 1.75rem;
+  accent-color: currentColor;
+  cursor: pointer;
+}
+
+.looks-settings legend {
+  float: inline-start; /* a legend only joins the line when it floats */
+}
+
+.looks-settings fieldset label {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .looks-settings fieldset {
+    column-gap: 0.5rem;
+  }
+
+  .looks-settings fieldset label {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+}
+
+.looks-settings fieldset label:has(:checked) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.looks-settings fieldset label:has(:focus-visible) {
+  outline-width: 4px;
+}
+
+.looks-settings input[type="radio"],
+.looks-choices > label > input {
+  position: absolute;
+  opacity: 0;
+}
+
+.looks-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.looks-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.looks-choices > label {
+  position: relative;
+  display: grid;
+  grid-template: 4rem auto / minmax(0, 1fr);
+  overflow: clip;
+  padding: 0 0.75rem 0.6rem;
+  border-radius: 1.25rem;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.looks-choices > label:has(:checked) {
+  font-weight: 560;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.looks-choices > label:has(:focus-visible) {
+  outline: 3px solid var(--color-blue);
+}
+
+/* The real field, at half its size. */
+.looks-small {
+  align-self: center;
+  inline-size: 200%;
+  margin-inline-end: -100%;
+  scale: 0.5;
+  transform-origin: left;
+}
+
+.looks-choices > label:hover .looks-small {
+  scale: 0.53;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .looks-small {
+    transition: scale 0.2s;
+  }
+}
+
+@container page (min-width: 37rem) {
+  .looks-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container page (min-width: 60rem) {
+  .looks {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+  }
+
+  .looks-stage {
+    min-block-size: 27rem;
+    padding: 3rem 2rem 1.75rem;
+  }
+
+  .looks-code {
+    grid-area: 1 / 2;
+    grid-template-rows: auto 1fr;
+  }
+
+  .looks-choices {
+    grid-column: 1 / -1;
+  }
+
+  .looks-choices > label {
+    grid-template-rows: 5rem auto;
+    padding: 0 1rem 0.75rem;
+  }
+}
+
+@container page (min-width: 74rem) {
+  .looks-choices {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,232 @@
+/* A phone book, open on an English page and an Arabic one. */
+
+.book {
+  --board: #eab700;
+  display: grid;
+  filter: drop-shadow(0 1.5rem 1.6rem rgb(22 22 26 / 0.22));
+}
+
+.book-page {
+  --tilfon-background: white;
+  --tilfon-accent: var(--color-blue);
+  --tilfon-height: 3.25rem;
+  --tilfon-font-size: 1rem;
+  --tilfon-radius: 0.85rem;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding: 1.25rem clamp(0.9rem, 4.4cqi, 1.25rem) 1.5rem;
+  border: 0.6rem solid var(--board);
+  background: #f6f3e9;
+}
+
+.book > .book-page {
+  border-block-start: 0;
+  border-radius: 0 0 1.1rem 1.1rem;
+  background: linear-gradient(rgb(60 48 20 / 0.24), rgb(60 48 20 / 0.06) 1.25rem, transparent 4rem) #f6f3e9;
+}
+
+.book-leaf .book-page {
+  border-block-end: 0;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: linear-gradient(to top, rgb(60 48 20 / 0.24), rgb(60 48 20 / 0.06) 1.25rem, transparent 4rem) #f6f3e9;
+}
+
+.book-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #5c574a;
+  font-size: 0.9375rem;
+}
+
+/* Keeps room for the message, so that the entries below hold still. */
+.book-field {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-block-size: 7.25rem;
+  margin-block-end: -1rem;
+  font-weight: 540;
+}
+
+.book-entries li:nth-child(n + 9) {
+  display: none;
+}
+
+.book-entries button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  inline-size: 100%;
+  padding-inline: 0.4rem;
+  line-height: 2.75rem;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.book-entries button:hover {
+  background: rgb(60 48 20 / 0.09);
+}
+
+/* A stroke of yellow marker. */
+.book-entries button[aria-pressed="true"] {
+  background: linear-gradient(92deg, transparent 0.5%, #ffdf3d 1.5% 98%, transparent 99.5%) center / 100% 82% no-repeat;
+}
+
+.book-dots {
+  flex: 1;
+  block-size: 0.3em;
+  background: radial-gradient(circle, currentColor 0.055em, transparent 0.08em) 0 100% / 0.42em 0.3em repeat-x;
+  opacity: 0.75;
+}
+
+.book-code {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.book-page[dir="rtl"] .book-code {
+  justify-self: end;
+}
+
+.book-cover {
+  display: none;
+}
+
+/* Very large text on a small screen: long names may take two lines. */
+@container page (max-width: 19rem) {
+  .book-entries button {
+    padding-block: 0.65rem;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
+
+@container page (min-width: 46rem) {
+  .book {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 3.5rem -2.25rem 0; /* out to the edge, for fields that show a whole number */
+    perspective: 150rem;
+    view-timeline: --book;
+  }
+
+  .book-leaf {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    transform-origin: right;
+    transform-style: preserve-3d;
+  }
+
+  .book-page {
+    padding: 1.75rem 2.25rem 1.5rem 1.75rem;
+    backface-visibility: hidden;
+  }
+
+  /* The pages below show at the outer edge, and the paper sinks into the fold. */
+  .book-leaf .book-page {
+    border-block-end: 0.6rem solid var(--board);
+    border-inline-end: 0;
+    border-radius: 1.1rem 0 0 1.1rem;
+    background:
+      linear-gradient(to left, rgb(60 48 20 / 0.36), rgb(60 48 20 / 0.1) 1.5rem, transparent 6rem),
+      repeating-linear-gradient(to right, #cfc9b6 0 1px, #f0ecdf 1px 3px) left / 0.55rem 100% no-repeat,
+      #f6f3e9;
+  }
+
+  .book > .book-page {
+    border-block-start: 0.6rem solid var(--board);
+    border-inline-end: 0;
+    border-inline-start: 0.6rem solid var(--board);
+    border-radius: 0 1.1rem 1.1rem 0;
+    background:
+      linear-gradient(to right, rgb(60 48 20 / 0.3), rgb(60 48 20 / 0.08) 1.5rem, transparent 6rem),
+      repeating-linear-gradient(to left, #cfc9b6 0 1px, #f0ecdf 1px 3px) right / 0.55rem 100% no-repeat,
+      #f6f3e9;
+  }
+
+  .book-entries button {
+    line-height: 2rem;
+  }
+
+  /* The book opens as it comes up, and closes on the way back. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .book {
+        animation: book-to-middle linear both;
+      }
+
+      .book-leaf {
+        animation: book-open linear both;
+      }
+
+      .book,
+      .book-leaf {
+        animation-timeline: --book;
+        animation-range: entry 38% cover 33%;
+      }
+
+      .book-cover {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3rem;
+        border-radius: 0.25rem 1.1rem 1.1rem 0.25rem;
+        background: linear-gradient(to right, rgb(120 78 0 / 0.35), transparent 1.1rem 1.3rem, rgb(120 78 0 / 0.12) 1.4rem, transparent 1.9rem) var(--color-phone);
+        backface-visibility: hidden;
+        transform: rotateY(180deg);
+      }
+
+      .book-cover p {
+        font-size: clamp(3rem, 7cqi, 5.5rem);
+        font-weight: 600;
+        line-height: 0.98;
+      }
+
+      .book-cover svg {
+        inline-size: 62%;
+      }
+    }
+  }
+}
+
+@container page (min-width: 60rem) {
+  .book {
+    margin-inline: 0;
+  }
+
+  .book-page {
+    --tilfon-font-size: 1.125rem;
+    padding-inline: 2.25rem 2.75rem;
+  }
+}
+
+/* Two columns of countries on each page. */
+@container page (min-width: 74rem) {
+  .book-entries {
+    columns: 2;
+    column-gap: 1.4rem;
+    font-size: clamp(1rem, 1.25cqi, 1.1875rem);
+  }
+
+  .book-entries li:nth-child(n + 9) {
+    display: list-item;
+  }
+}
+
+@keyframes book-open {
+  from {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Closed, only its right half is there. */
+@keyframes book-to-middle {
+  from {
+    translate: -25% 0;
+  }
+}

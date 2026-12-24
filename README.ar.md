@@ -331,7 +331,7 @@ npm run demo
 
 <div dir="rtl">
 
-تفتح التجربة على http://localhost:3210 بالعربية والإنجليزية.
+تفتح التجربة على http://localhost:3210.
 
 ## الرخصة
 

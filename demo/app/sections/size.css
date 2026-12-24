@@ -1,0 +1,53 @@
+/* What it weighs, as a cable cut through. */
+
+.size {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+}
+
+.size-cable {
+  inline-size: min(100%, 24rem);
+  margin-inline: auto;
+  filter: drop-shadow(0 1rem 1.3rem rgb(22 22 26 / 0.22));
+}
+
+.size-parts {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.size-parts > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.size-parts dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.size-parts dt span {
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  border-radius: 50%;
+}
+
+.size-browsers {
+  max-inline-size: 50ch;
+  margin-block-start: 2.25rem;
+}
+
+@container page (min-width: 60rem) {
+  .size {
+    grid-template-columns: 25rem minmax(0, 1fr);
+    gap: 4.5rem;
+  }
+
+  .size-cable {
+    inline-size: 100%;
+  }
+}

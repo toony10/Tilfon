@@ -1,0 +1,98 @@
+/* The reference: names on the left, what they do beside them. */
+
+.reference-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+}
+
+.reference-codes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.reference-group + .reference-group {
+  margin-block-start: 4rem;
+}
+
+.reference-about h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.reference-about p {
+  max-inline-size: 40ch;
+  margin-block-start: 0.4rem;
+}
+
+.reference-group code {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+
+.reference-rows > div {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+}
+
+.reference-rows > div:nth-child(odd) {
+  background: var(--color-panel);
+}
+
+.reference-rows dd {
+  max-inline-size: 66ch;
+}
+
+.reference-rows dt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  font-weight: 560;
+}
+
+.reference-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.reference-names li {
+  padding: 0.55rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--color-panel);
+}
+
+@container page (min-width: 46rem) {
+  .reference-rows > div {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-inline: 1.25rem;
+  }
+
+  .reference-rows dt {
+    flex-direction: column;
+  }
+
+  .reference-labels > div {
+    grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@container page (min-width: 64rem) {
+  .reference-group {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
+  /* Stays beside its rows. */
+  .reference-about {
+    position: sticky;
+    inset-block-start: 2.5rem;
+    align-self: start;
+    padding-block-start: 0.6rem;
+  }
+}

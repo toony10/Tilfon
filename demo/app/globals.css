@@ -1,0 +1,82 @@
+@import "tailwindcss";
+/* In a layer of its own, below Tailwind's utilities: that's what lets utility
+   classes restyle the field. */
+@import "tilfon/styles.css" layer(components);
+@import "./telephone/telephone.css" layer(components);
+@import "./sections/numbers.css" layer(components);
+@import "./sections/install.css" layer(components);
+@import "./sections/phone-book.css" layer(components);
+@import "./sections/forms.css" layer(components);
+@import "./sections/styling.css" layer(components);
+@import "./sections/countries.css" layer(components);
+@import "./sections/parts.css" layer(components);
+@import "./sections/server.css" layer(components);
+@import "./sections/keyboard.css" layer(components);
+@import "./sections/reference.css" layer(components);
+@import "./sections/size.css" layer(components);
+@import "./sections/closing.css" layer(components);
+@import "./ui/ui.css" layer(components);
+
+/* Static: some of these are only named in code, where Tailwind doesn't see them. */
+@theme static {
+  --color-ink: #16161a;
+  --color-quiet: #5d5e66;
+  --color-line: #dddee2;
+  --color-panel: #f1f2f4;
+  /* The telephone's plastic, and the wires inside its cable. */
+  --color-phone: #ffd21e;
+  --color-blue: #1c57c4;
+  --color-orange: #e4600f;
+  --color-green: #0f7650;
+  --color-brown: #87553a;
+  --color-slate: #59636f;
+  --color-red: #cf3529;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), var(--font-arabic), system-ui, sans-serif;
+  --font-mono: var(--font-spline), var(--font-arabic), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 560;
+    text-wrap: balance;
+  }
+
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Only gets the focus from the skip link. */
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
