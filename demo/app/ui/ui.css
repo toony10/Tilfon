@@ -108,9 +108,9 @@
 }
 
 /* All of the index, in a low window too. */
-@media (min-width: 68rem) and (max-height: 42rem) {
+@media (min-width: 68rem) and (max-height: 44.5rem) {
   .page-index-links a {
-    padding-block: 0.1rem;
+    padding-block: 0.05rem;
   }
 }
 

@@ -5,6 +5,7 @@ import { AUTHOR, GITHUB, NPM } from "./links";
 
 const SECTIONS = [
   ["numbers", "What it does"],
+  ["why", "Why Tilfon"],
   ["install", "Install"],
   ["languages", "Languages"],
   ["forms", "Forms"],

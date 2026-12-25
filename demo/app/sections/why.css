@@ -1,0 +1,236 @@
+/* A telephone with words for keys, on a blue desk. */
+
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+  background: var(--color-blue);
+  color: white;
+}
+
+.why .section-words {
+  margin: 0;
+}
+
+.why-more {
+  max-inline-size: 50ch;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.why a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.why a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+.finder {
+  padding: 1rem;
+  border-radius: 2.25rem;
+  background: linear-gradient(172deg, #fffefa, #f4f1e7 40%, #e5e0d0);
+  box-shadow:
+    inset 0 0.12rem 0.05rem white,
+    inset 0 -0.45rem 0.6rem -0.2rem rgb(120 108 70 / 0.32),
+    0 0.6rem 0.8rem -0.25rem rgb(5 24 70 / 0.4),
+    0 2.6rem 3rem -1rem rgb(5 24 70 / 0.6);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+/* The same black glass as the telephone's at the top of the page. */
+.finder-screen {
+  padding: 1rem 1.25rem;
+  border-radius: 1.4rem;
+  background: var(--color-ink);
+  box-shadow:
+    inset 0 0.15rem 0.4rem black,
+    0 0.08rem 0.04rem white;
+  color: rgb(255 255 255 / 0.74);
+}
+
+.finder-screen label {
+  display: block;
+}
+
+.finder-screen input {
+  inline-size: 100%;
+  padding-inline: 0.25em;
+  margin-inline: -0.25em;
+  border-radius: 0.3em;
+  caret-color: var(--color-phone);
+  color: white;
+  font-size: 2.25rem;
+  font-weight: 480;
+  line-height: 1.6;
+}
+
+.finder-screen input:focus-visible {
+  outline-color: var(--color-phone);
+  outline-offset: 0;
+}
+
+/* Keeps room for every row, so that the keys below hold still. */
+.finder-screen ul {
+  block-size: 6.75rem;
+  margin-block: 0.35rem 0.5rem;
+  font-size: 1.125rem;
+}
+
+.finder-screen li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  line-height: 2.25rem;
+}
+
+.finder-screen li:first-child {
+  color: var(--color-phone);
+}
+
+.finder-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finder-screen p {
+  min-block-size: 1.55em;
+}
+
+.finder-keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 0.7rem;
+  margin-block: 1.1rem 0.6rem;
+}
+
+.finder-keys button {
+  --edge: 0.32rem;
+  display: grid;
+  align-content: center;
+  min-block-size: 4.6rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(#fff, #f8f6ef);
+  box-shadow:
+    inset 0 0.08rem 0 white,
+    0 var(--edge) 0 #c8c2b0,
+    0 calc(var(--edge) + 0.3rem) 0.55rem rgb(90 78 40 / 0.35);
+  color: var(--color-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s;
+}
+
+.finder-keys button[aria-pressed="true"] {
+  --edge: 0.08rem;
+  background: var(--color-phone);
+  color: var(--color-ink);
+  translate: 0 0.24rem;
+}
+
+.finder-word {
+  color: var(--color-ink);
+  font-size: 1.4375rem;
+  font-weight: 540;
+}
+
+/* On a phone it reaches further out, so that long names fit on the screen. */
+@container page (max-width: 28rem) {
+  .finder {
+    margin-inline: -0.5rem;
+    padding: 0.75rem;
+  }
+
+  .finder-screen {
+    padding-inline: 1rem;
+  }
+
+  .finder-screen ul {
+    font-size: 1.0625rem;
+  }
+
+  .finder-screen li {
+    gap: 0.5rem;
+  }
+
+  .finder-keys button {
+    padding-inline: 0.8rem;
+  }
+}
+
+@container page (max-width: 22rem) {
+  .finder-screen ul {
+    font-size: 1rem;
+  }
+
+  .finder-screen .tilfon-flag {
+    display: none;
+  }
+
+  .finder-word {
+    font-size: 1.3125rem;
+  }
+}
+
+/* Very large text on a small screen: only the best match, on lines of its own. */
+@container page (max-width: 17rem) {
+  .finder-screen input {
+    font-size: 1.5rem;
+  }
+
+  .finder-screen li {
+    display: block;
+    line-height: 1.4;
+  }
+
+  .finder-screen li + li {
+    display: none;
+  }
+
+  .finder-screen bdi {
+    display: block;
+  }
+
+  .finder-name {
+    white-space: normal;
+  }
+
+  .finder-screen p:not(.sr-only) {
+    block-size: 3.1em;
+  }
+
+  .finder-keys {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container page (min-width: 60rem) {
+  .why {
+    grid-template-columns: minmax(0, 1fr) minmax(29rem, 0.85fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: 0;
+  }
+
+  .why .section-words {
+    grid-row: 2;
+  }
+
+  .why-more {
+    grid-row: 3;
+    margin-block-start: 1.5rem;
+  }
+
+  .finder {
+    grid-area: 1 / 2 / span 4;
+    align-self: center;
+  }
+}

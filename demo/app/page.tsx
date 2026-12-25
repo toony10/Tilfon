@@ -11,6 +11,7 @@ import { Reference } from "./sections/reference";
 import { Server } from "./sections/server";
 import { Size } from "./sections/size";
 import { Styling } from "./sections/styling";
+import { Why } from "./sections/why";
 import { Telephone } from "./telephone/telephone";
 import { InstallButton } from "./ui/copy";
 import { PageIndex } from "./ui/page-index";
@@ -39,6 +40,7 @@ export default function Page() {
           <Telephone />
         </section>
         <Numbers />
+        <Why />
         <Install />
         <Languages />
         <Forms />

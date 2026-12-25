@@ -4,6 +4,7 @@
 @import "tilfon/styles.css" layer(components);
 @import "./telephone/telephone.css" layer(components);
 @import "./sections/numbers.css" layer(components);
+@import "./sections/why.css" layer(components);
 @import "./sections/install.css" layer(components);
 @import "./sections/phone-book.css" layer(components);
 @import "./sections/forms.css" layer(components);

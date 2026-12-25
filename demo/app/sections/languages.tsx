@@ -24,8 +24,8 @@ export function Languages() {
       <div className="section-words">
         <h2>Arabic, English, or both in one app</h2>
         <p>
-          Country names, search, messages and direction follow the language. The number itself
-          always reads from left to right. Type on one page and the other follows.
+          Country names, messages and direction follow the language. The number itself always reads
+          from left to right. Type on one page and the other follows.
         </p>
       </div>
       <PhoneBook left={page("en")} right={page("ar")} />

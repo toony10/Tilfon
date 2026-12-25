@@ -7,13 +7,28 @@ A phone number input for React and Next.js, in Arabic and English.
 ![The field with its list of countries open, in English and in Arabic](docs/tilfon.png)
 
 - **Accepts numbers the way people write them**: `050 123 4567`, `٠٥٠١٢٣٤٥٦٧`, `+966 50 123 4567` or `00966…`. Your app always gets `+966501234567`.
-- **Arabic and English**, or both in one app. Country names, search, messages and direction follow the page's language.
+- **Arabic and English**, or both in one app. Country names, messages and direction follow the page's language.
 - **Starts on the visitor's country**, worked out from their time zone, with no request to any service.
 - **Works in forms and Next.js Server Actions**, with the same check on the server.
 - **Yours to style**, with CSS variables, your own classes (Tailwind too) or your own layout.
 - **Works by keyboard and with screen readers.**
 
 It needs React 18 or later and brings one other package, [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js). Together they add about 40 KB (gzipped) to your page, half of it the phone number rules of 245 countries and territories.
+
+## Why Tilfon
+
+Its search knows everyday Arabic, and takes Arabic and English on every page:
+
+| People type | They find |
+| ----------- | --------- |
+| `الامارات`, without the hamza mark | United Arab Emirates |
+| `السعوديه`, with ه in place of ة | Saudi Arabia |
+| `هند`, without "the" (ال) in front | India |
+| `بريطانيا`, the everyday name | United Kingdom |
+| `egypt`, on an Arabic page | مصر |
+| `٩٦٥`, the dial code in Arabic digits | Kuwait |
+
+It also saves you two things you would otherwise add yourself: a service that tells you the visitor's country, and a check that stops a wrong number before the form is sent.
 
 ## Install
 
