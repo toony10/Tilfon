@@ -72,10 +72,12 @@
   outline-offset: 0;
 }
 
-/* Keeps room for every row, so that the keys below hold still. */
+/* Keeps room for every row, so that the keys below hold still. Clipped at the sides, where
+   Chrome can leave the smoothed edge of a dial code behind when its row goes away. */
 .finder-screen ul {
   block-size: 6.75rem;
   margin-block: 0.35rem 0.5rem;
+  overflow-x: clip;
   font-size: 1.125rem;
 }
 
